@@ -12,6 +12,7 @@ import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -20,12 +21,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 
 @Composable
 fun ContactDetails(contact: Contact) {
+    val fullName = remember { "${contact.name} ${contact.surname.orEmpty()}" }
+    val familyName = remember { contact.familyName }
+
     Column(
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -50,7 +53,7 @@ fun ContactDetails(contact: Contact) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "${contact.name} ${contact.surname.orEmpty()}",
+                    text = fullName,
                     style = MaterialTheme.typography.h6
                 )
 
@@ -61,7 +64,7 @@ fun ContactDetails(contact: Contact) {
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = contact.familyName,
+                        text = familyName,
                         style = MaterialTheme.typography.h5
                     )
 
@@ -101,6 +104,7 @@ fun GetIconOrInitials(contact: Contact) {
             contentScale = ContentScale.Fit
         )
     } else {
+        val initials = remember { "${contact.name.take(1)}${contact.familyName.take(1)}" }
         Box(
             modifier = Modifier
                 .padding(vertical = 16.dp),
@@ -114,13 +118,14 @@ fun GetIconOrInitials(contact: Contact) {
                 tint = Color.LightGray
 
             )
-            Text("${contact.name.take(1)}${contact.familyName.take(1)}")
+            Text(initials)
         }
     }
 }
 
 @Composable
 fun InfoRow(title: String, info: String?) {
+    val titleText = remember { "$title:" }
     if (info != null) {
         Row(
             modifier = Modifier
@@ -129,7 +134,7 @@ fun InfoRow(title: String, info: String?) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "$title:",
+                text = titleText,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(0.5F)
