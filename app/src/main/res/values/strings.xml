@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">ComposeContact</string>
+
+    <string name="phone">Телефон</string>
+    <string name="address">Адрес</string>
+    <string name="email">E-mail</string>
+
+    <string name="name_ex1">Евгений</string>
+    <string name="surname_ex1">Андреевич</string>
+    <string name="family_name_ex1">Лукашин</string>
+    <string name="phone_ex1">+7 495 495 95 95</string>
+    <string name="address_ex1">г. Москва, 3-я улица Строителей, д. 25, кв. 12</string>
+    <string name="email_ex1">ELukashin@practicum.ru</string>
+
+    <string name="name_ex2">Василий</string>
+    <string name="family_name_ex2">Кузякин</string>
+    <string name="phone_ex2">---</string>
+    <string name="address_ex2">Ивановская область, дер. Крутово, д.4</string>
+</resources>
